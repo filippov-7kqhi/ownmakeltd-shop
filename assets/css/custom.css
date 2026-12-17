@@ -1,0 +1,33 @@
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+html:has(dialog[open]) { overflow: hidden; }
+
+:focus-visible { outline: 3px solid #1F4E5F; outline-offset: 3px; }
+.on-dark :focus-visible { outline-color: #E08A1E; }
+main:focus { outline: none; }
+
+.envelope-edge {
+  height: 10px;
+  background: repeating-linear-gradient(
+    120deg,
+    #1F4E5F 0 22px,
+    #FFFFFF 22px 34px,
+    #E08A1E 34px 56px,
+    #FFFFFF 56px 68px
+  );
+}
+
+.dial { transform-box: fill-box; transform-origin: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .dial { animation: settle 2.4s cubic-bezier(.2, .7, .2, 1) both; }
+  .dial-reverse { animation-direction: reverse; animation-timing-function: cubic-bezier(.8, 0, .8, .3); }
+  @keyframes settle {
+    from { transform: rotate(-70deg); }
+    to { transform: rotate(0deg); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
